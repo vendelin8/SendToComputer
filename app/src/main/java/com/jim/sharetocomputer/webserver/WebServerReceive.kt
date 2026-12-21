@@ -166,7 +166,7 @@ class WebServerReceive(val context: Context, port: Int) : WebServer(port) {
         status: IStatus,
         contentModifier: (String) -> ByteArray
     ): Response {
-        var content: ByteArray? = null
+        var content: ByteArray?
         context.assets.open(filename).use {
             content = contentModifier(String(it.readBytes()))
         }

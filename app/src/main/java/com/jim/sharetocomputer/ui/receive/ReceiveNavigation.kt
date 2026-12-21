@@ -35,7 +35,7 @@ import com.jim.sharetocomputer.gateway.ActivityHelper
 import com.jim.sharetocomputer.logging.MyLog
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
-import org.koin.core.KoinComponent
+import org.koin.core.component.KoinComponent
 import kotlin.coroutines.resume
 import kotlin.coroutines.suspendCoroutine
 

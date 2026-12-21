@@ -20,7 +20,6 @@ import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MediatorLiveData
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.Transformations
 import com.jim.sharetocomputer.ext.prioritizedIps
 import com.jim.sharetocomputer.logging.KoinLogger
 import com.jim.sharetocomputer.logging.MyLog
@@ -58,7 +57,7 @@ open class Application : android.app.Application() {
         MyLog.i("*QR Code version: $QR_CODE_VERSION")
 
         startKoin {
-            KoinApplication.logger = KoinLogger()
+            logger(KoinLogger())
             androidContext(this@Application)
             modules(applicationModule)
         }

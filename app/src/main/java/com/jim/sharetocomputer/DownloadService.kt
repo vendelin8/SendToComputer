@@ -105,7 +105,7 @@ class DownloadService : Service() {
                 R.mipmap.ic_launcher, getString(R.string.stop),
                 stopPendingIntent
             )
-            .setPriority(NotificationCompat.PRIORITY_DEFAULT)!!
+            .setPriority(NotificationCompat.PRIORITY_DEFAULT)
     }
 
     private fun updateNotification() {

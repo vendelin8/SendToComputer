@@ -93,7 +93,7 @@ class WebServerMultipleFiles(private val context: Context, port: Int) : WebServe
     }
 
     private fun mainWebResponse(): Response {
-        var content: ByteArray? = null
+        var content: ByteArray?
         context.assets.open("web/main.html").use {
             content = String(it.readBytes())
                 .replace("[[title]]", context.getAppName())

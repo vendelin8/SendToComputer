@@ -48,6 +48,7 @@ import org.koin.core.parameter.parametersOf
 import java.io.IOException
 import java.net.Inet4Address
 import java.net.ServerSocket
+import android.content.pm.ServiceInfo
 
 class WebServerService : Service() {
 

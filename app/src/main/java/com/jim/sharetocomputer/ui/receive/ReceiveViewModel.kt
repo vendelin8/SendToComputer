@@ -18,6 +18,8 @@
 
 package com.jim.sharetocomputer.ui.receive
 
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.map
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -28,7 +30,6 @@ import androidx.core.content.ContextCompat
 import androidx.core.content.ContextCompat.getSystemService
 import androidx.lifecycle.MediatorLiveData
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.Transformations
 import androidx.lifecycle.ViewModel
 import com.jim.sharetocomputer.*
 import com.jim.sharetocomputer.coroutines.TestableDispatchers
@@ -55,12 +56,12 @@ class ReceiveViewModel(
             value = Pair((context.applicationContext as Application).primaryIp.value!!, it)
         }
     }
-    private val primaryUrl = Transformations.map(combinedIpAndPort) {
+    private val primaryUrl: LiveData<String> = combinedIpAndPort.map {
         getUrl(it.first, it.second)
     }.apply {
         observeForever {  }
     }
-    private val serverBaseUrls = Transformations.map(combinedIpAndPort) {
+    private val serverBaseUrls: LiveData<String> = combinedIpAndPort.map {
         getServerBaseUrlsFromIpPort(it.first, it.second)
     }.apply {
         observeForever {  }

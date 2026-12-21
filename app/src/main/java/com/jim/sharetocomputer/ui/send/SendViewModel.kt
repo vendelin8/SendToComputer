@@ -18,6 +18,7 @@
 
 package com.jim.sharetocomputer.ui.send
 
+import androidx.lifecycle.map
 import android.app.Instrumentation
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -33,7 +34,6 @@ import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MediatorLiveData
 import androidx.lifecycle.MutableLiveData
-import androidx.lifecycle.Transformations
 import com.google.gson.Gson
 import com.google.zxing.BarcodeFormat
 import com.jim.sharetocomputer.*
@@ -63,12 +63,12 @@ class SendViewModel(context: Context, val activityHelper: ActivityHelper) :
             value = Pair((context.applicationContext as Application).primaryIp.value!!, it)
         }
     }
-    private val primaryUrl = Transformations.map(combinedIpAndPort) {
+    private val primaryUrl: LiveData<String> = combinedIpAndPort.map {
         getUrl(it.first, it.second)
     }.apply {
         observeForever { updateWebServerUi() }
     }
-    private val serverBaseUrls = Transformations.map(combinedIpAndPort) {
+    private val serverBaseUrls: LiveData<String> = combinedIpAndPort.map {
         getServerBaseUrlsFromIpPort(it.first, it.second)
     }.apply {
         observeForever {  }

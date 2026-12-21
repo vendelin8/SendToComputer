@@ -25,7 +25,7 @@ import androidx.fragment.app.Fragment
 import com.jim.sharetocomputer.ShareRequest
 import com.jim.sharetocomputer.databinding.FragmentSendBinding
 import com.jim.sharetocomputer.logging.MyLog
-import org.koin.android.viewmodel.ext.android.viewModel
+import org.koin.androidx.viewmodel.ext.android.viewModel
 
 
 class SendFragment : Fragment() {
