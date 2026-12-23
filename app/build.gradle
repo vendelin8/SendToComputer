@@ -7,15 +7,15 @@ apply plugin: 'jacoco'
 apply plugin: "kotlin-allopen"
 
 android {
-    namespace = 'com.jim.sharetocomputer'
+    namespace = 'io.github.vendelin8.sendtocomputer'
     compileSdkVersion = 35
     defaultConfig {
-        applicationId = "com.jim.sharetocomputer"
+        applicationId = "io.github.vendelin8.sendtocomputer"
         minSdkVersion = 24
         targetSdkVersion = 35
-        versionCode = 2000
-        versionName = "2.0.0"
-        testInstrumentationRunner = "com.jim.sharetocomputer.TestRunner"
+        versionCode = 3000
+        versionName = "3.0.0"
+        testInstrumentationRunner = "io.github.vendelin8.sendtocomputer.TestRunner"
     }
 
     dataBinding {
@@ -79,7 +79,7 @@ android {
 }
 
 allOpen {
-    annotation "com.jim.sharetocomputer.AllOpen"
+    annotation "io.github.vendelin8.sendtocomputer.AllOpen"
 }
 
 configurations.all {

@@ -1,18 +1,11 @@
-# ShareToComputer
+# SendToComputer
 
 Share any files from your phone to your computer & other phones through wifi
 
-Forked from [jimmod](https://github.com/jimmod/ShareToComputer), with fixes and features:
+Forked from [shunf4](https://github.com/shunf4/ShareToComputer-SF/tree/2d595ab9e3b8c68ee7805416d0777cb39d889451), with fixes and features:
 
-- Fix crashes related to missing flag for PendingIntent on Android S
-- Workaround for using [SimpleGallery](https://github.com/SimpleMobileTools/Simple-Gallery) for media picking (https://github.com/SimpleMobileTools/Simple-Gallery/issues/1942)
-- Add /kill stops sharing (credits to [NWuensche](https://github.com/NWuensche))
-- Show Logo as Favicon on Computer (credits to [NWuensche](https://github.com/NWuensche))
-- Support all network types & Improve display of addresses/URLs (https://github.com/jimmod/ShareToComputer/issues/51)
-- Fix multiple servers inconsistency
-- Make QR Codes contain the URL directly (So any QR scanner opens URL link directly after scanning!)
-- Fix encoding issue in HTML (https://github.com/jimmod/ShareToComputer/issues/65)
-- Adapt to latest Android API & Adjust gradle
+* updated to sdk 35
+* fixed sharing from clipboard (no real file behind)
 
 # Description
 

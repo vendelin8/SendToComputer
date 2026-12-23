@@ -10,10 +10,10 @@
     <string name="error_fail_send_feedback">Не возможно открыть приложение почты</string>
     <string name="error_wifi_required">Необходимо соединение по Wi-Fi</string>
     <string name="feedback_email_body"><![CDATA[<оставьте Ваш отзыв здесь>]]></string>
-    <string name="feedback_mail_title">[Share to Computer] Отзыв</string>
-    <string name="info_download_completed">[Share to Computer] Скачивание завершено</string>
+    <string name="feedback_mail_title">[Send to Computer] Отзыв</string>
+    <string name="info_download_completed">[Send to Computer] Скачивание завершено</string>
     <string name="warning_unknown_qrcode">Неизвестный формат QR-кода</string>
-    <string name="warning_newer_qrcode">[Share to Computer] Начало скачивания</string>
+    <string name="warning_newer_qrcode">[Send to Computer] Начало скачивания</string>
     <string name="version">Версия</string>
     <string name="title_send_feedback_preference">Отправить отзыв</string>
     <string name="title_download_log_preference">Скачать лог</string>
@@ -32,5 +32,5 @@
     <string name="notification_server_text">Открыть через браузер \n%1$s</string>
     <string name="license">Лицензия</string>
     <string name="info_download_log_complete">Лог файл скачан</string>
-    <string name="info_download_start">[Share to Computer] Начало скачивания</string>
+    <string name="info_download_start">[Send to Computer] Начало скачивания</string>
 </resources>

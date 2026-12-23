@@ -1,0 +1,90 @@
+/*
+ *     This file is part of Send To Computer  Copyright (C) 2019  Jimmy <https://github.com/jimmod/ShareToComputer>.
+ *     Copyright (C) 2026 Gergely Bódi (vendelin8)
+ *     Modified by Gergely Bódi (vendelin8) on 2026-12-22 for Send To Computer.
+ *
+ *     Send To Computer is free software: you can redistribute it and/or modify
+ *     it under the terms of the GNU General Public License as published by
+ *     the Free Software Foundation, either version 3 of the License, or
+ *     (at your option) any later version.
+ *
+ *     Send To Computer is distributed in the hope that it will be useful,
+ *     but WITHOUT ANY WARRANTY; without even the implied warranty of
+ *     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ *     GNU General Public License for more details.
+ *
+ *     You should have received a copy of the GNU General Public License
+ *     along with Send To Computer.  If not, see <https://www.gnu.org/licenses/>.
+ *
+ */
+
+package io.github.vendelin8.sendtocomputer.ui.receive
+
+import android.content.Intent
+import android.os.Build
+import android.widget.Toast
+import androidx.fragment.app.Fragment
+import com.google.gson.Gson
+import com.google.gson.JsonSyntaxException
+import com.google.zxing.integration.android.IntentIntegrator
+import com.google.zxing.integration.android.IntentResult
+import io.github.vendelin8.sendtocomputer.AllOpen
+import io.github.vendelin8.sendtocomputer.QrCodeInfo
+import io.github.vendelin8.sendtocomputer.R
+import io.github.vendelin8.sendtocomputer.WebUploadService
+import io.github.vendelin8.sendtocomputer.coroutines.TestableDispatchers
+import io.github.vendelin8.sendtocomputer.gateway.ActivityHelper
+import io.github.vendelin8.sendtocomputer.logging.MyLog
+import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.launch
+import org.koin.core.component.KoinComponent
+import kotlin.coroutines.resume
+import kotlin.coroutines.suspendCoroutine
+
+@AllOpen
+class ReceiveNavigation(val fragment: Fragment, val activityHelper: ActivityHelper): KoinComponent {
+
+    suspend fun openScanQrCode() = suspendCoroutine<String?> { cont ->
+        activityHelper.startQrCodeScan(fragment.activity!!)?.let { result ->
+            val resultQrCode: IntentResult? = IntentIntegrator.parseActivityResult(
+                IntentIntegrator.REQUEST_CODE,
+                result.resultCode,
+                result.resultData
+            )
+            try {
+                cont.resume(resultQrCode!!.contents)
+                return@suspendCoroutine
+            } catch (e: JsonSyntaxException) {
+                MyLog.w("Error on parsing QR Code result", e)
+                GlobalScope.launch(TestableDispatchers.Main) {
+                    Toast.makeText(
+                        fragment.activity!!,
+                        R.string.warning_unknown_qrcode,
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
+        }
+        cont.resume(null)
+    }
+
+    fun startWebUploadService() {
+        fragment.context?.run {
+            val intent = Intent(this, WebUploadService::class.java)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                this.startForegroundService(intent)
+            } else {
+                this.startService(intent)
+            }
+        }
+    }
+
+    fun stopWebUploadService() {
+        fragment.context?.run {
+            stopService(
+                Intent(this, WebUploadService::class.java)
+            )
+        }
+    }
+
+}

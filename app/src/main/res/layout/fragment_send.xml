@@ -8,7 +8,7 @@
 
         <variable
             name="viewModel"
-            type="com.jim.sharetocomputer.ui.send.SendViewModel" />
+            type="io.github.vendelin8.sendtocomputer.ui.send.SendViewModel" />
     </data>
 
     <FrameLayout
