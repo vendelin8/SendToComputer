@@ -20,6 +20,7 @@ package com.jim.sharetocomputer.ext
 
 import android.app.Application
 import android.content.Context
+import android.net.Uri
 import androidx.test.core.app.ApplicationProvider
 import com.jim.sharetocomputer.setupNoConnection
 import com.jim.sharetocomputer.setupOtherConnection
@@ -67,6 +68,11 @@ class ContextExtTest {
         application.setupVpnConnection()
         application.setupOtherConnection()
         assertEquals(true, application.isOnWifi())
+    }
+
+    @Test
+    fun getFileName_content_uri_without_display_name_or_path() {
+        assertEquals("shared-content", application.getFileName(Uri.parse("content://share.provider")))
     }
 
 }

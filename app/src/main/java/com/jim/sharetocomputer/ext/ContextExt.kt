@@ -19,22 +19,23 @@ import java.net.NetworkInterface
 internal fun Context.getAppName(): String = getString(R.string.app_name)
 
 internal fun Context.getFileName(uri: Uri): String {
-    var result: String? = null
-    if (uri.scheme == "content") {
-        contentResolver.query(uri, null, null, null, null).use { cursor ->
-            if (cursor != null && cursor.moveToFirst()) {
-                result = cursor.getString(cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME))
+    val displayName = if (uri.scheme == "content") {
+        runCatching {
+            contentResolver.query(uri, null, null, null, null).use { cursor ->
+                if (cursor != null && cursor.moveToFirst()) {
+                    val columnIndex = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+                    if (columnIndex >= 0) cursor.getString(columnIndex) else null
+                } else {
+                    null
+                }
             }
-        }
+        }.getOrNull()
+    } else {
+        null
     }
-    if (result == null) {
-        result = uri.path
-        val cut = result!!.lastIndexOf('/')
-        if (cut != -1) {
-            result = result!!.substring(cut + 1)
-        }
-    }
-    return result ?: "unknown"
+    return displayName?.takeIf { it.isNotBlank() }
+        ?: uri.lastPathSegment?.takeIf { it.isNotBlank() }
+        ?: "shared-content"
 }
 
 internal fun Context.getPrimaryIp(): String {

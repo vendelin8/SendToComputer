@@ -93,8 +93,41 @@ class MainActivityTest {
     }
 
     @Test
+    fun share_single_file_from_clip_data_should_start_service() {
+        launchActivity(intentShareUriFromClipData)
+
+        val expectedIntent = WebServerService.createIntent(
+            ApplicationProvider.getApplicationContext(),
+            ShareRequest.ShareRequestSingleFile(uri)
+        )
+        assertServiceStarted(expectedIntent)
+    }
+
+    @Test
+    fun share_text_mime_uri_from_clip_data_should_start_service() {
+        launchActivity(intentShareTextMimeUriFromClipData)
+
+        val expectedIntent = WebServerService.createIntent(
+            ApplicationProvider.getApplicationContext(),
+            ShareRequest.ShareRequestSingleFile(uri)
+        )
+        assertServiceStarted(expectedIntent)
+    }
+
+    @Test
     fun share_multiple_file_should_start_service() {
         launchActivity(intentShareUris)
+
+        val expectedIntent = WebServerService.createIntent(
+            ApplicationProvider.getApplicationContext(),
+            ShareRequest.ShareRequestMultipleFile(uris)
+        )
+        assertServiceStarted(expectedIntent)
+    }
+
+    @Test
+    fun share_multiple_files_from_clip_data_should_start_service() {
+        launchActivity(intentShareUrisFromClipData)
 
         val expectedIntent = WebServerService.createIntent(
             ApplicationProvider.getApplicationContext(),
@@ -234,6 +267,16 @@ class MainActivityTest {
             type = "image/png"
             putExtra(Intent.EXTRA_STREAM, uri)
         }
+        val intentShareUriFromClipData = Intent().apply {
+            action = Intent.ACTION_SEND
+            type = "image/png"
+            clipData = ClipData("shared content", arrayOf("image/png"), ClipData.Item(uri))
+        }
+        val intentShareTextMimeUriFromClipData = Intent().apply {
+            action = Intent.ACTION_SEND
+            type = "text/uri-list"
+            clipData = ClipData("shared content", arrayOf("text/uri-list"), ClipData.Item(uri))
+        }
         val uris = arrayListOf(
             Uri.fromFile(File.createTempFile("temp", "del")),
             Uri.fromFile(File.createTempFile("temp2", "del"))
@@ -241,6 +284,13 @@ class MainActivityTest {
         val intentShareUris = Intent().apply {
             action = Intent.ACTION_SEND_MULTIPLE
             putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris)
+        }
+        val intentShareUrisFromClipData = Intent().apply {
+            action = Intent.ACTION_SEND_MULTIPLE
+            type = "image/png"
+            clipData = ClipData("shared content", arrayOf("image/png"), ClipData.Item(uris[0])).apply {
+                addItem(ClipData.Item(uris[1]))
+            }
         }
 
     }

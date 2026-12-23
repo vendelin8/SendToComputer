@@ -71,14 +71,26 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun Intent.generateShareRequest(): ShareRequest? {
-        if (action == Intent.ACTION_SEND && type?.startsWith("text") == true) {
-            return ShareRequest.ShareRequestText(getStringExtra(Intent.EXTRA_TEXT) ?: "")
-        } else if (action == Intent.ACTION_SEND) {
-            getParcelableExtra<Uri>(Intent.EXTRA_STREAM)?.let { uri ->
+        if (action == Intent.ACTION_SEND) {
+            val uri = getParcelableExtra<Uri>(Intent.EXTRA_STREAM)
+                ?: clipData?.let { data ->
+                    (0 until data.itemCount).firstNotNullOfOrNull { index -> data.getItemAt(index).uri }
+                }
+            uri?.let {
                 return ShareRequest.ShareRequestSingleFile(uri)
             }
+            if (type?.startsWith("text") == true) {
+                val text = getCharSequenceExtra(Intent.EXTRA_TEXT)
+                    ?: clipData?.let { data ->
+                        (0 until data.itemCount).firstNotNullOfOrNull { index -> data.getItemAt(index).text }
+                    }
+                return text?.let { ShareRequest.ShareRequestText(it.toString()) }
+            }
         } else if (action == Intent.ACTION_SEND_MULTIPLE) {
-            getParcelableArrayListExtra<Uri>(Intent.EXTRA_STREAM)?.let { uris ->
+            (getParcelableArrayListExtra<Uri>(Intent.EXTRA_STREAM)
+                ?: clipData?.let { data ->
+                    (0 until data.itemCount).mapNotNull { index -> data.getItemAt(index).uri }
+                })?.let { uris ->
                 return ShareRequest.ShareRequestMultipleFile(uris)
             }
         } else {

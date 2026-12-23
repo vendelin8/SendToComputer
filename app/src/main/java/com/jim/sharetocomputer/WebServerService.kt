@@ -20,6 +20,8 @@ package com.jim.sharetocomputer
 
 import android.app.*
 import android.content.BroadcastReceiver
+import android.content.ClipData
+import android.content.ClipDescription
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
@@ -254,7 +256,24 @@ class WebServerService : Service() {
 
         fun createIntent(context: Context, request: ShareRequest?): Intent {
             return Intent(context, WebServerService::class.java).apply {
-                request?.let { putExtra(EXTRA_REQUEST, it) }
+                request?.let {
+                    putExtra(EXTRA_REQUEST, it)
+                    val uris = when (it) {
+                        is ShareRequest.ShareRequestText -> emptyList()
+                        is ShareRequest.ShareRequestSingleFile -> listOf(it.uri)
+                        is ShareRequest.ShareRequestMultipleFile -> it.uris
+                    }
+                    uris.firstOrNull()?.let { firstUri ->
+                        clipData = ClipData(
+                            ClipDescription("Shared content", arrayOf("text/uri-list")),
+                            ClipData.Item(firstUri)
+                        )
+                        uris.drop(1).forEach { uri ->
+                            clipData?.addItem(ClipData.Item(uri))
+                        }
+                        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                    }
+                }
             }
         }
     }

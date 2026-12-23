@@ -17,6 +17,7 @@
 package com.jim.sharetocomputer
 
 import android.app.Application
+import android.content.Intent
 import android.net.Uri
 import androidx.test.core.app.ApplicationProvider
 import com.jim.sharetocomputer.ui.setting.SettingNavigation
@@ -131,6 +132,29 @@ class WebServerServiceTest : KoinTest {
         Assert.assertEquals(false, shadow.isStoppedBySelf)
         Mockito.verify(webServerMultipleFiles).setUris(uris)
         Mockito.verify(webServerMultipleFiles).start()
+    }
+
+    @Test
+    fun share_intent_forwards_uri_read_grants() {
+        val uris = listOf(
+            Uri.parse("content://share.provider/item/1"),
+            Uri.parse("content://share.provider/item/2")
+        )
+
+        val singleIntent = WebServerService.createIntent(
+            application,
+            ShareRequest.ShareRequestSingleFile(uris[0])
+        )
+        val multipleIntent = WebServerService.createIntent(
+            application,
+            ShareRequest.ShareRequestMultipleFile(uris)
+        )
+
+        Assert.assertEquals(Intent.FLAG_GRANT_READ_URI_PERMISSION, singleIntent.flags)
+        Assert.assertEquals(uris[0], singleIntent.clipData?.getItemAt(0)?.uri)
+        Assert.assertEquals(Intent.FLAG_GRANT_READ_URI_PERMISSION, multipleIntent.flags)
+        Assert.assertEquals(uris.size, multipleIntent.clipData?.itemCount)
+        Assert.assertEquals(uris[1], multipleIntent.clipData?.getItemAt(1)?.uri)
     }
 
     @Test
