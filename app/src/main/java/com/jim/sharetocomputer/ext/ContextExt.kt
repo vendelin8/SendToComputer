@@ -82,7 +82,7 @@ internal fun Context.getServerBaseUrls(port: Int): String = getServerBaseUrlsFro
 internal fun Context.getAppVersionName(): String {
     var v = ""
     try {
-        v = packageManager.getPackageInfo(packageName, 0).versionName
+        v = packageManager.getPackageInfo(packageName, 0).versionName ?: "Unknown"
     } catch (e: PackageManager.NameNotFoundException) {
     }
     return v

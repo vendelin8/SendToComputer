@@ -7,15 +7,15 @@ apply plugin: 'jacoco'
 apply plugin: "kotlin-allopen"
 
 android {
-    namespace 'com.jim.sharetocomputer'
-    compileSdkVersion 34
+    namespace = 'com.jim.sharetocomputer'
+    compileSdkVersion = 35
     defaultConfig {
-        applicationId "com.jim.sharetocomputer"
-        minSdkVersion 24
-        targetSdkVersion 34
-        versionCode 2000
-        versionName "2.0.0"
-        testInstrumentationRunner "com.jim.sharetocomputer.TestRunner"
+        applicationId = "com.jim.sharetocomputer"
+        minSdkVersion = 24
+        targetSdkVersion = 35
+        versionCode = 2000
+        versionName = "2.0.0"
+        testInstrumentationRunner = "com.jim.sharetocomputer.TestRunner"
     }
 
     dataBinding {
@@ -24,22 +24,22 @@ android {
 
     buildTypes {
         release {
-            minifyEnabled false
+            minifyEnabled = false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
         debug {
-            testCoverageEnabled true
+            testCoverageEnabled = true
         }
     }
 
     buildFeatures {
-        dataBinding true
-        viewBinding true
-        buildConfig true
+        dataBinding = true
+        viewBinding = true
+        buildConfig = true
     }
 
     testOptions {
-        animationsDisabled true
+        animationsDisabled = true
 
         unitTests {
             includeAndroidResources = true
@@ -47,10 +47,10 @@ android {
     }
 
     lintOptions {
-        textOutput("stdout")
-        warningsAsErrors true
-        abortOnError true
-        disable 'MissingTranslation', 'GoogleAppIndexingWarning'
+        textOutput = file("stdout")
+        warningsAsErrors = true
+        abortOnError = true
+        disable += ['MissingTranslation', 'GoogleAppIndexingWarning']
     }
 
     sourceSets {

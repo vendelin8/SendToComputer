@@ -39,6 +39,7 @@ import com.jim.sharetocomputer.ext.getServerBaseUrls
 import com.jim.sharetocomputer.logging.MyLog
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
+import androidx.lifecycle.viewModelScope
 
 @AllOpen
 class ReceiveViewModel(
@@ -74,7 +75,7 @@ class ReceiveViewModel(
 
     fun scanQrCode() {
         MyLog.i("Select QrCode")
-        GlobalScope.launch(TestableDispatchers.Default) {
+        viewModelScope.launch(TestableDispatchers.Default) {
             navigation.openScanQrCode()?.let { url ->
                 MyLog.i("Start download service to download from: $url")
                 ContextCompat.startForegroundService(
@@ -94,7 +95,7 @@ class ReceiveViewModel(
     }
 
     private fun showToast(@StringRes id: Int, duration: Int = Toast.LENGTH_LONG) =
-        GlobalScope.launch(TestableDispatchers.Main) {
+        viewModelScope.launch(TestableDispatchers.Main) {
             Toast.makeText(context, id, duration).show()
         }
 

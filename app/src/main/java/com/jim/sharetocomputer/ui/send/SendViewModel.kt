@@ -48,6 +48,7 @@ import com.jim.sharetocomputer.ui.main.MainViewModel
 import com.journeyapps.barcodescanner.BarcodeEncoder
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
+import androidx.lifecycle.viewModelScope
 
 @AllOpen
 class SendViewModel(context: Context, val activityHelper: ActivityHelper) :
@@ -84,7 +85,7 @@ class SendViewModel(context: Context, val activityHelper: ActivityHelper) :
 
     fun selectFile() {
         MyLog.i("Select File")
-        GlobalScope.launch(TestableDispatchers.Default) {
+        viewModelScope.launch(TestableDispatchers.Default) {
             val intent =
                 Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
                     addCategory(Intent.CATEGORY_OPENABLE)
@@ -99,7 +100,7 @@ class SendViewModel(context: Context, val activityHelper: ActivityHelper) :
 
     fun selectMedia() {
         MyLog.i("Select Media")
-        GlobalScope.launch(TestableDispatchers.Default) {
+        viewModelScope.launch(TestableDispatchers.Default) {
             val intent =
                 Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI).apply {
                     type = "*/*"
@@ -115,7 +116,7 @@ class SendViewModel(context: Context, val activityHelper: ActivityHelper) :
     // Workaround for https://github.com/SimpleMobileTools/Simple-Gallery/issues/1942 for Simple Gallery...
     fun selectImageOnly() {
         MyLog.i("Select Image Only")
-        GlobalScope.launch(TestableDispatchers.Default) {
+        viewModelScope.launch(TestableDispatchers.Default) {
             val intent =
                 Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI).apply {
                     type = "image/*"
@@ -152,7 +153,7 @@ class SendViewModel(context: Context, val activityHelper: ActivityHelper) :
     }
 
     private fun updateWebServerUi() {
-        GlobalScope.launch(TestableDispatchers.Main) {
+        viewModelScope.launch(TestableDispatchers.Main) {
             qrCodeBitmap?.recycle()
             qrCodeBitmap = generateQrCode()
             qrCode.value = BitmapDrawable(context.resources, qrCodeBitmap)

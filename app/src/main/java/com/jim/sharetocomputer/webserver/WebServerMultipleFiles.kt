@@ -27,8 +27,11 @@ import com.jim.sharetocomputer.ext.getAppName
 import com.jim.sharetocomputer.ext.getFileName
 import com.jim.sharetocomputer.logging.MyLog
 import com.jim.sharetocomputer.ui.main.MainActivity
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.ByteArrayInputStream
@@ -108,6 +111,8 @@ class WebServerMultipleFiles(private val context: Context, port: Int) : WebServe
         )
     }
 
+    private val serverScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
     private fun zipResponse(): Response {
         val outputStream = PipedOutputStream()
         val inputStream = PipedInputStream(outputStream)
@@ -120,10 +125,15 @@ class WebServerMultipleFiles(private val context: Context, port: Int) : WebServe
         ).apply {
             addHeader("Content-Disposition", "filename=\"${context.getAppName()}.zip\"")
         }.also {
-            GlobalScope.launch {
+            serverScope.launch {
                 writeZip(outputStream)
             }
         }
+    }
+
+    override fun stop() {
+        serverScope.cancel()
+        super.stop()
     }
 
     private fun faviconResponse(): Response {

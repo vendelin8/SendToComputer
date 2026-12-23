@@ -3,10 +3,10 @@
 buildscript {
     ext {
         // App dependencies
-        kotlinVersion = '1.9.24'
+        kotlinVersion = '2.2.0'
         kotlinCoroutinesVersion = '1.7.3'
-        koinVersion = '3.5.6'
-        navigationVersion = '2.7.7'
+        koinVersion = '4.0.0'
+        navigationVersion = '2.8.5'
 
         espressoVersion = '3.2.0'
         testExtCore = '1.2.0'
@@ -20,7 +20,7 @@ buildscript {
     }
 
     dependencies {
-        classpath 'com.android.tools.build:gradle:8.2.2'
+        classpath 'com.android.tools.build:gradle:8.13.0'
         classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlinVersion"
         classpath "org.jetbrains.kotlin:kotlin-allopen:$kotlinVersion"
         classpath "androidx.navigation:navigation-safe-args-gradle-plugin:$navigationVersion"
@@ -35,7 +35,7 @@ allprojects {
     repositories {
         google()
         mavenCentral()
-        maven { url "https://oss.sonatype.org/content/repositories/snapshots" }
+        maven { url = "https://oss.sonatype.org/content/repositories/snapshots" }
     }
 }
 
